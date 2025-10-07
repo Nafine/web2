@@ -58,13 +58,9 @@ function drawCircle(x, y, startAngle, endAngle) {
 
 let dots = []
 
-function addPoint(x, y) {
-    let newDot = {
-        x: x,
-        y: y
-    }
-    dots.push(newDot);
-    drawDot(newDot)
+function addPoint(dot) {
+    dots.push(dot);
+    drawDot(dot)
 }
 
 function drawDot(dot, color = 'rgb(0,0,0)', r = canvasCfg.r) {

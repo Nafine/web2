@@ -7,7 +7,7 @@ function sendData(x, y, r) {
             dataType: 'json',
             data: JSON.stringify({x: x, y: y, r: r}),
             success: () => {
-                addPoint(x, y);
+                addPoint({x: x, y: y});
                 resolve();
             },
             error: (jqXHR, textStatus, errorThrown) => {
@@ -48,10 +48,7 @@ function clearContext() {
         $.ajax({
             url: `main`,
             type: 'DELETE',
-            success: function (data){
-                console.log(data);
-                resolve();
-            },
+            success: resolve,
             error: function (jqXHR, textStatus, errorThrown) {
                 alert("Error clearing points.");
                 reject(errorThrown);

@@ -7,7 +7,6 @@ function createTableRow(point) {
 
 function putPage(data) {
     emptyTable();
-    console.log(data.dots.length);
     data.dots.forEach(dot => {
         let point = {
             x: dot.req.x,
@@ -17,7 +16,7 @@ function putPage(data) {
             requestTime: dot.resp.requestTime,
             execTime: dot.resp.execTime
         }
-        addPoint(point.x, point.y);
+        addPoint({x: point.x, y: point.y});
         appendRow(point);
     })
     updatePaginationControls(data.hasBefore, data.hasNext);
@@ -66,7 +65,7 @@ $('#page-size-select').on('change', function () {
     updateCurrent();
 });
 
-$('#clear-points').on('click', function (){
+$('#clear-points').on('click', function () {
     clearContext().then(clear).then(updateCurrent);
 });
 
