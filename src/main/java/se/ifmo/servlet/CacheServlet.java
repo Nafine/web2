@@ -1,6 +1,5 @@
 package se.ifmo.servlet;
 
-import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -20,7 +19,7 @@ public class CacheServlet extends HttpServlet {
 
         @SuppressWarnings("unchecked")
         LinkedList<Dot> points =
-                (LinkedList<Dot>) request.getServletContext().getAttribute("dots");
+                (LinkedList<Dot>) getServletContext().getAttribute("dots");
 
         if (points == null) {
             points = new LinkedList<>();
@@ -92,7 +91,7 @@ public class CacheServlet extends HttpServlet {
     }
 
     @Override
-    protected void doDelete(HttpServletRequest request, HttpServletResponse response) throws IOException{
+    protected void doDelete(HttpServletRequest request, HttpServletResponse response) throws IOException {
         processDelete(request, response);
     }
 }

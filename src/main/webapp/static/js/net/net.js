@@ -11,7 +11,7 @@ function sendData(x, y, r) {
                 resolve();
             },
             error: (jqXHR, textStatus, errorThrown) => {
-                console.log(`Error: ${jqXHR.responseText} ${textStatus}, ${errorThrown}`);
+                console.error(`Error: ${jqXHR.responseText} ${textStatus}, ${errorThrown}`);
                 alert(jqXHR.responseText);
                 reject(errorThrown);
             }
@@ -22,9 +22,8 @@ function sendData(x, y, r) {
 function getPage(page, size = pageSize) {
     return new Promise((resolve, reject) => {
         $.ajax({
-            url: `main?page=${page}&size=${size}`,
+            url: `main?mode=cache&page=${page}&size=${size}`,
             type: 'GET',
-            contentType: 'application/json',
             dataType: 'json',
             success: function (data) {
                 const retrievedPage = {
@@ -37,6 +36,7 @@ function getPage(page, size = pageSize) {
                 resolve(retrievedPage);
             },
             error: function (jqXHR, textStatus, errorThrown) {
+                alert(jqXHR.responseText);
                 reject(errorThrown);
             }
         });
@@ -50,10 +50,34 @@ function clearContext() {
             type: 'DELETE',
             success: resolve,
             error: function (jqXHR, textStatus, errorThrown) {
-                alert("Error clearing points.");
+                console.error(`Error: ${jqXHR.responseText} ${textStatus}, ${errorThrown}`);
+                alert(jqXHR.responseText);
                 reject(errorThrown);
             }
         });
+    });
+}
+
+function getCsv() {
+    $.ajax({
+        url: `main?mode=csv`,
+        type: 'GET',
+        dataType: 'text',
+        success: function (data) {
+            const blob = new Blob([data], {type: 'text/csv'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'data.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            console.error(`Error: ${jqXHR.responseText} ${textStatus}, ${errorThrown}`);
+            alert(jqXHR.responseText);
+        }
     });
 }
 
@@ -66,3 +90,8 @@ $(function () {
         sendData(x, y, r).then(updateCurrent);
     })
 })
+
+$("#download-csv").on("click", function (e) {
+    e.preventDefault();
+    getCsv();
+});

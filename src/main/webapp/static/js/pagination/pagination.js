@@ -43,7 +43,9 @@ function updatePaginationControls(hasBefore, hasNext) {
 
 $('#page-prev').on('click', async function () {
     $('#page-prev').prop('disabled', true);
-    let page = await getPage(currentPage - 1);
+    let page = await getPage(currentPage - 1).catch(() => {
+        $(this).prop('disabled', false);
+    });
     if (page.dots.length !== 0) {
         currentPage--;
         putPage(page);
@@ -52,7 +54,9 @@ $('#page-prev').on('click', async function () {
 
 $('#page-next').on('click', async function () {
     $('#page-next').prop('disabled', true);
-    let page = await getPage(currentPage + 1);
+    let page = await getPage(currentPage + 1).catch(() => {
+        $(this).prop('disabled', false);
+    });
     if (page.dots.length !== 0) {
         currentPage++;
         putPage(page);
@@ -66,7 +70,7 @@ $('#page-size-select').on('change', function () {
 });
 
 $('#clear-points').on('click', function () {
-    clearContext().then(clear).then(updateCurrent);
+    clearContext().then(clear).then(() => currentPage = 1).then(updateCurrent);
 });
 
 $(updateCurrent);

@@ -19,6 +19,11 @@
         <servlet-class>se.ifmo.servlet.CacheServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>CsvServlet</servlet-name>
+        <servlet-class>se.ifmo.servlet.CsvServlet</servlet-class>
+    </servlet>
+
     <servlet-mapping>
         <servlet-name>AreaCheckServlet</servlet-name>
         <url-pattern>/areaCheck</url-pattern>
@@ -33,6 +38,13 @@
         <servlet-name>CacheServlet</servlet-name>
         <url-pattern>/cache</url-pattern>
     </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>CsvServlet</servlet-name>
+        <url-pattern>/csv</url-pattern>
+    </servlet-mapping>
+
+
 
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>

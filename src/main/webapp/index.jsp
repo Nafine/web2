@@ -9,14 +9,16 @@
     <title>Web-1</title>
     <link rel="icon" href="${pageContext.request.contextPath}/static/icon/favicon.ico?v=2"/>
     <link rel="apple-touch-icon" href="${pageContext.request.contextPath}/static/icon/favicon.ico?v=2"/>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/style.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/normalize.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/style.css">
 </head>
 <body>
 <header>
-    <div id="main-header" class="center-aligner">
-        <p>Веб-программирование 2 Вариант 73025</p>
-        <p>Выполнил Зенченков Павел Геннадьевич P3215 <a href="https://github.com/Nafine/web2">github</a></p>
+    <div id="main-header" class="main-header">
+        <div class="center-aligner">
+            <p>Веб-программирование 2 Вариант 73025</p>
+            <p>Выполнил Зенченков Павел Геннадьевич P3215 <a href="https://github.com/Nafine/web2">github</a></p>
+        </div>
     </div>
     <hr>
 </header>
@@ -40,6 +42,10 @@
                         <label><input type="radio" name="r" value="3"> 3</label>
                     </div>
                 </div>
+                <form class="center-aligner" method="get" action="main">
+                    <input type="hidden" name="mode" value="csv"/>
+                    <button type="submit" class="btn-submit">Export points</button>
+                </form>
             </td>
             <td>
                 <div class="center-aligner">
@@ -57,7 +63,7 @@
                                     <input type="text" id="y-input" name="y" pattern="^\s*-?\d+(\.(\d+)?)?$"
                                            placeholder="Y" maxlength="8" required>
                                 </div>
-                                <p class="err" id="y-err">Y coord must be between -5 and 5!</p>
+                                <p class="err" id="y-err">Y coord must be between -5 and 3!</p>
                             </div>
                             <div class="center-aligner">
                                 <button type="submit" id="submit" class="btn-submit" formmethod="get" disabled>
